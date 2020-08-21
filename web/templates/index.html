@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css"
+          integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.13/css/all.css"
+          integrity="sha384-DNOHZ68U8hZfKXOrtjWvjxusGo9WQnrNx2sqG0tfsghAvtVlRW3tvkXWZh58N9jp"
+          crossorigin="anonymous">
+
+    <title>Smart Bottle!</title>
+</head>
+<body>
+<div class="text-center">
+    <p class="display-4">Schedule </p>
+</div>
+<div class="container">
+    <div class="row">
+        <!--<div class="col-md-6 offset-md-3 mt-1">-->
+        <!--<form action="/api/schedules/update" method="POST">-->
+        <!--<div class="row-md mt-1">-->
+        <!--<input name="time" value=""/>-->
+        <!--<input name="quantity" value=200> ml-->
+        <!--<button type="submit" class="btn btn-info"> Create</button>-->
+        <!--</div>-->
+        <!--</form>-->
+        <!--</div>-->
+        <!--<div class="col">-->
+        <!---->
+        <!--</div>-->
+
+        <div class="col-md-6 offset-md-3 mt-1">
+            <div class="list-group">
+                <div class="list-group-item">
+                    <form action="/api/schedules/update" method="POST">
+                        <div class="row-md mt-1">
+                            <input name="time" value=""/>
+                            <input name="quantity" value=200> ml
+                            <button type="submit" class="btn btn-info"> Create</button>
+                        </div>
+                    </form>
+                </div>
+                {% if schedules %}
+                {% for key, value in schedules.items() %}
+                <div class="list-group-item">
+                    <form method="POST">
+                        <div class="row-md">
+                            {{schedule}}
+                            <input name="time" value="{{key}}">
+                            <input name="quantity" value="{{value}}"> ml
+                            <button type="submit" class="btn" formaction="/api/schedules/update"><i
+                                    class="fas fa-check"></i>
+                            </button>
+                            <button type="submit" class="btn" formaction="/api/schedules/destroy"><i
+                                    class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                {% endfor%}
+            </div>
+            {% else %}
+            <h3 class="text-muted text-center">
+                What are you waiting for ? <br/> Add schedule
+            </h3>
+            {% endif%}
+
+        </div>
+    </div>
+</div>
+
+</div>
+
+<!-- Optional JavaScript -->
+<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"
+        integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN"
+        crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"
+        integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q"
+        crossorigin="anonymous"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"
+        integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl"
+        crossorigin="anonymous"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@ import os
 
 from configs import IOT_ENDPOINT
 from configs import PATH_TO_ROOT_CA
-from configs import CLIENT_ID
+from configs import SHADOW_NAME
 from configs import PATH_TO_THING_PRIVATE_KEY
 from configs import PATH_TO_THING_CERTIFICATE
 from configs import THING_NAME
@@ -22,7 +22,7 @@ iot_CA_path = PATH_TO_ROOT_CA
 certificate_path = PATH_TO_THING_CERTIFICATE
 private_key_path = PATH_TO_THING_PRIVATE_KEY
 thing_name = THING_NAME
-client_id = CLIENT_ID
+client_id = SHADOW_NAME
 
 # Run Discovery service to check which GGC to connect to, if it hasn't been run already
 # Discovery talks with the IoT cloud to get the GGC CA cert and ip address

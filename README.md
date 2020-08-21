@@ -6,3 +6,11 @@ An IoT project enables a water bottle to record how much water you drink and rem
 ## Pin
 
 LED pin = 
+
+
+
+## Setup
+
+sudo i2cdetect -y 1 find lcd screen location
+
+add 'dtparam=spi=on' in /boot/config
